@@ -1,1 +1,0 @@
-* [Known Issues](/gpertea/stringtie/wiki/known-issues)
