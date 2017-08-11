@@ -26,8 +26,9 @@ Assuming that the original BAM file was called `sample1.bam` and the reference g
 
 `gffread -r chr21:5018461-5244053 -o- gencode.gtf | gzip -c > bundle_c21.gff.gz`
 
-The 2 files obtained above `bundle_c21.bam` and `bundle_c21.gff.gz` should be sent to the developer for debugging (if any of these are larger than a few megabytes, sending these files as e-mail attachments might not work, using a file storage/sharing service like Dropbox, Box or Google Drive etc. is generally the better option).
+In order to make sure that this bundle (its data) is indeed causing the StringTie to crash, the user should verify the reproducibility of the error (crash) here by running stringtie again with just these two files as input, while the rest of the command line parameters should be the same as those used when the error first ocurred. (The gff file should be uncompressed for this, so something like this might be needed first: `gzip -cd bundle_c21.gff.gz > bundle_c21.gff`).
 
-For larger files and if using a file storage/sharing service is not easy, we can also provide a FTP server for the user 
-to upload such files. Please send an e-mail to `gpertea@jhu.edu` if you want to use this FTP upload option and I'll provide detailed instructions for uploading files to our FTP server.
+If the error was reproduced on these bundle data on the user side, the 2 files obtained above `bundle_c21.bam` and `bundle_c21.gff.gz` should be sent to the developer for debugging, along with the exact command line options used to reproduce the error. If any of these files are larger than a few megabytes (the BAM file might be), sending these files as e-mail attachments might fail, so using a file storage/sharing service like Dropbox, Box or Google Drive etc. is generally the better option.
+
+For such large files, if using a file storage/sharing service is not easy, we can also provide a FTP server for the user to upload these files. Please send an e-mail to `gpertea@jhu.edu` if you want to use this FTP upload option and I'll provide detailed instructions for uploading files to our FTP server.
  
