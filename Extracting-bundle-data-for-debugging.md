@@ -20,7 +20,7 @@ Assuming that the original BAM file was called `sample1.bam` and the reference g
 
 * Extract the alignments from that bundle:
 
-`samtools -b view sample1.bam chr21:5018461-5244053 > bundle_c21.bam`
+`samtools view -b sample1.bam chr21:5018461-5244053 > bundle_c21.bam`
 
 * Also extract the reference annotation (if any) for that bundle:
 
