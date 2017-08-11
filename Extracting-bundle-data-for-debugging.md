@@ -30,5 +30,5 @@ In order to make sure that this bundle (its data) is indeed causing the StringTi
 
 If the error was reproduced on these bundle data on the user side, the 2 files obtained above `bundle_c21.bam` and `bundle_c21.gff.gz` should be sent to the developer for debugging, along with the exact command line options used to reproduce the error. If any of these files are larger than a few megabytes (the BAM file might be), sending these files as e-mail attachments might fail, so using a file storage/sharing service like Dropbox, Box or Google Drive etc. is generally the better option.
 
-For such large files, if using a file storage/sharing service is not easy, we can also provide a FTP server for the user to upload these files. Please send an e-mail to `gpertea@jhu.edu` if you want to use this FTP upload option and I'll provide detailed instructions for uploading files to our FTP server.
+For such large files, if using a file storage/sharing service is not easy or convenient for the user, we can also provide a FTP server for the user to upload these files. Please send an e-mail to `gpertea@jhu.edu` if you want to use this FTP upload option and I'll provide detailed instructions for uploading files to our FTP server.
  
