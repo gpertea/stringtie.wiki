@@ -2,16 +2,30 @@
 
 StringTie was mainly developed on Linux and OS X using GCC's C++ compiler with GDB for debugging, using Eclipse as an IDE. Unfortunately lately on MacOS the gdb support/compatibility has become very poor, and working on Eclipse with gdb for debugging is practically impossible (at the time of this writing). So we have to switch to Xcode. Unfortunately Xcode doesn't fully work with Makefile projects as nicely as Eclipse does, so we have to create a new Xcode project for StringTie development, following specific steps in order to obtain a proper working environment with good code completion and interactive debugging features. These steps are shown below, and they are intended for developers who have no previous experience with Xcode (with some occasional comparisons with Eclipse).
 
-### 1. Creating an Xcode project for StringTie
+### 1. Creating a Xcode project for a Makefile project
 Xcode cannot directly "import" an existing project directory, so we'll have to create a new one and add our source files/directories to it. Unfortunately when doing that Xcode insists on creating its own directory structure with it, which in most cases does not work with the directory structure of our project. However we can simply create a new, dummy "command line tool" project, clean it up (remove the main.cpp and other directories created by default) and then simply move the **.xcodeproj** file (which is actually a directory) whereever we want - to our project directory. 
 
-#### Create a new Xcode project
+#### _Xcode project creation_
 Choose **File -> New -> Project...** and in the dialog that appears select the **macOS** tab and then **Command Line Tool** as the project type. 
 ![new project 01](img/01_new_project.png)
 Then click the **Next** button. 
-In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose "C++" as the language to use: ![new project 01](img/02_new_project.png)
+In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose **C++** as the language to use: ![new project 02](img/02_new_project.png)
 
+Then you are prompted to choose a location (parent folder) for your Xcode project. In this dialog we can choose whatever folder we want - except for the parent directory of our existing 'stringtie' source folder, because Xcode is going to create its own project folder (with the same name as the Product name) where the stringtie.xcodeproj file/folder is going to be created etc.  So let's just choose the _Desktop_ folder as the (temporary) location for now -- and also make sure to uncheck the checkbox _"Create Git repository on my Mac"_ before clicking the "Create" button (unless you have good reasons to leave it checked). 
 
+The big Xcode project window should open now, showing the directory structure of the project in the left-side pane. You can see that a 'stringtie' folder was actually created *within* the new 'stringtie' project folder created on the Desktop (sic!), and that has a single, dummy `main.cpp` file in it. Right-click (or Control+click) on that second `stringtie` text in that pane (the immediate parent folder of the `main.cpp` file) and choose **Delete** from that context menu. 
+![new project 03](img/03_new_project.png)
+In the confirmation dialog that appears choose the **Move to Trash** button. Now that project structure should be much more simple: ![new project 04](img/04_new_project.png)
+
+Now close (quit) XCode completely and then go into the `stringtie` folder that was created on the Desktop (e.g. by double-clicking on the `stringtie` folder icon on the desktop) and copy/move the **stringtie.xcodeproj** entry (of kind Xcode Project) from that folder to the original base directory of our Makefile project. Let's assume that base stringtie source folder (or the git tree clone folder) is **~/Work/stringtie/**, so the newly created Xcode Project file `stringtie.xcodeproj` should end up in that folder, next to the `Makefile` there.
+
+#### _Xcode project configuration_
+Now we can open the bare `stringtie` Xcode project in its new location and start adding source code to it and configure the build accordingly. So in Finder go to the new location of the `stringtie.xcodeproj` file (~/Work/stringtie) and 
+double click to open it in Xcode.
+
+* make sure any libraries that are needed to be linked into the program are available; in our case we'll directly link `libbam.a` so let's make sure it's there first, and then we can add it to the project as a _"linked library"_. In a terminal, go to the samtools-0.1.18 sub-directory and type this command to (re)build libbam.a there:
+
+`make clean lib`
 
 ### 2. Using Xcode for StringTie development and debugging
 
