@@ -9,7 +9,7 @@ Xcode cannot directly "import" an existing project directory, so we'll have to c
 Choose **File -> New -> Project...** and in the dialog that appears select the **macOS** tab and then **Command Line Tool** as the project type. 
 ![new project 01](img/01_new_project.png)
 Then click the **Next** button. 
-
+In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose "C++" as the language to use: ![new project 01](img/02_new_project.png)
 
 
 
