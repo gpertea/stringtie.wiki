@@ -7,10 +7,7 @@ Xcode cannot directly "import" an existing project directory, so we'll have to c
 
 #### Create a new Xcode project
 Choose **File -> New -> Project...** and in the dialog that appears select the **macOS** tab and then **Command Line Tool** as the project type. 
-
-
-
-
+![new project 01](img/01_new_project.png)
 Then click the **Next** button. 
 
 
