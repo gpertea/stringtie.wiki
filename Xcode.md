@@ -38,7 +38,7 @@ make clean lib
 ![add files 05](img/05_add_files.png)
 In the larger dialog that shows up select all source files and directories as needed (using **Command+click**) which for this project are as follows: gclib (folder), rlink.cpp, rlink.h, stringtie.cpp, tablemaker.cpp, tablemaker.h, tmerge.cpp, tmerge.h 
 
-Make sure you select **Added folder: Create groups** option before clicking the **Add** button:
+Make sure you select **Added folders: Create groups** option before clicking the **Add** button:
 ![add files 06](img/06_add_files.png)
 
 
