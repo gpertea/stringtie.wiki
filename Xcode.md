@@ -7,14 +7,18 @@ Xcode cannot directly "import" an existing project directory, so we'll have to c
 
 #### _Xcode project creation_
 Choose **File -> New -> Project...** and in the dialog that appears select the **macOS** tab and then **Command Line Tool** as the project type. 
+
 ![new project 01](img/01_new_project.png)
+
 Then click the **Next** button. 
 In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose **C++** as the language to use: ![new project 02](img/02_new_project.png)
 
 Then you are prompted to choose a location (parent folder) for your Xcode project. In this dialog we can choose whatever folder we want - except for the parent directory of our existing 'stringtie' source folder, because Xcode is going to create its own project folder (with the same name as the Product name) where the stringtie.xcodeproj file/folder is going to be created etc.  So let's just choose the _Desktop_ folder as the (temporary) location for now -- and also make sure to uncheck the checkbox _"Create Git repository on my Mac"_ before clicking the "Create" button (unless you have good reasons to leave it checked). 
 
 The big Xcode project window should open now, showing the directory structure of the project in the left-side pane. You can see that a 'stringtie' folder was actually created *within* the new 'stringtie' project folder created on the Desktop (sic!), and that has a single, dummy `main.cpp` file in it. Right-click (or Control+click) on that second `stringtie` text in that pane (the immediate parent folder of the `main.cpp` file) and choose **Delete** from that context menu. 
+
 ![new project 03](img/03_new_project.png)
+
 In the confirmation dialog that appears choose the **Move to Trash** button. Now that project structure should be much more simple: ![new project 04](img/04_new_project.png)
 
 Now close (quit) XCode completely and then go into the `stringtie` folder that was created on the Desktop (e.g. by double-clicking on the `stringtie` folder icon on the desktop) and copy/move the **stringtie.xcodeproj** entry (of kind Xcode Project) from that folder to the original base directory of our Makefile project. Let's assume that base stringtie source folder (or the git tree clone folder) is **~/Work/stringtie/**, so the newly created Xcode Project file `stringtie.xcodeproj` should end up in that folder, next to the `Makefile` there.
