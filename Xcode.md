@@ -27,19 +27,19 @@ Now close (quit) XCode completely and then go into the `stringtie` folder that w
 Now we can open the bare `stringtie` Xcode project in its new location and start adding source code to it and configure the build accordingly. So in Finder go to the new location of the `stringtie.xcodeproj` file (~/Work/stringtie) and 
 double click to open it in Xcode.
 
-* to start adding files to the project it's good to make sure there are no object files especially in the `gclib` sub-directory and an easy way to do that is to run 'make clean' in the terminal in the project folder.
+* before adding source files/directories to the project it's good to make sure there are no object files, especially in the `gclib` sub-directory, and an easy way to do that is to run 'make clean' in the terminal in the project folder.
 
-* while in the terminal, also make sure that any libraries that are needed to be linked into the program are available; in our case we'll directly link `libbam.a` from the `samtools-0.1.18` folder so let's make sure it's there first. 
+* while still in the terminal let's also make sure that any libraries that are needed to be linked into the program are available; in our case we'll directly link `libbam.a` from the `samtools-0.1.18` folder so let's make sure it's there first. 
 In a terminal, go to the `samtools-0.1.18` sub-directory and type this command to (re)build libbam.a there:
 ```
 make clean lib
 ```
 * add source files to the project: right-click (or control+click) to the project name (`'stringtie'`) in the left pane and select **Add Files to "stringtie"** from the menu.
 ![add files 05](img/05_add_files.png)
-In the larger dialog that shows up, select all source files and directories as needed (using **Command+click**) which for this project are as follows: gclib (folder), rlink.cpp, rlink.h, stringtie.cpp, tablemaker.cpp, tablemaker.h, tmerge.cpp, tmerge.h 
+In the larger dialog that shows up select all source files and directories as needed (using **Command+click**) which for this project are as follows: gclib (folder), rlink.cpp, rlink.h, stringtie.cpp, tablemaker.cpp, tablemaker.h, tmerge.cpp, tmerge.h 
 
-Don't forget to select **Added folder: Create groups** option, before clicking the **Add** button
-![add files 05](img/05_add_files.png)
+Make sure you select **Added folder: Create groups** option before clicking the **Add** button:
+![add files 06](img/06_add_files.png)
 
 
 
