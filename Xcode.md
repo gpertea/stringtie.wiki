@@ -141,7 +141,8 @@ then enter the following in the edit box below that: `$(PROJECT_DIR)`
 
 ## 2. Using Xcode for StringTie development and debugging
 
-Assuming we have now a working Xcode project which can build StringTie successfully, following the guidelines above, here there are a few tips about how to perform basic development tasks in Xcode (for first-time Xcode users).
+Assuming there is a working Xcode project which can build the target program successfully (following the guidelines above), here are a few 
+notes about performing basic development/debugging tasks in Xcode (for first-time Xcode users).
 
 #### Starting a debug session
 
