@@ -60,21 +60,80 @@ After these operations the **Linked Frameworks and Libraries** section should lo
 
 * adding header search paths: select the _'Build Settings'_ tab in the main pane, then select the 'All' tab on the row below (see screenshot below), then look for the **Search Paths** section. The **Library Search Paths** entry there should already contain the full path to the `samtools-0.1.18` directory, that was automatically added when we added the library `libbam.a` in the previous step. You can click twice (slowly) on that path in order to edit it and turn it into a _relative path_ to the project base directory, so it can only have this text there: `samtools-0.1.18`. 
 
-However it is mandatory to fill in the **Header Search Paths** entry there. For that you can click twice (slowly) on the empty space to the right of that entry label in order to enter editing mode for that item and type in the same relative path there : `samtools-0.1.18`
+However it is mandatory to fill in the **Header Search Paths** entry
+there. For that you can click twice (slowly) on the empty space to the
+right of that entry label in order to enter editing mode for that item
+and type in the same relative path there : `samtools-0.1.18`
 
 ![libs added](img/09_headers.png)
 
+* Build it! At this point the project should build successfully (albeit with a lot of warnings, but it's important to not get any build errors). 
+So choose **Product -> Build** from the Xcode menu (or press **_Command+b_**) and check there are no red stop icons anywhere..
+
+* changing build output location: by default Xcode places the built executable in some obscure place (why?!) so we'd have to take
+ extra steps in order to have it generated somewhere in/under the project directory. Despite multiple attempts I was not able to force Xcode
+ to place the "final product" of the build in the project directory itself (next to the `Makefile` and the `stringtie.cpp` files). 
+ The best I could do is to have Xcode build the program into **./build/Debug/** path relative to the project directory 
+ (so the full path to the built executable will be `~/Work/stringtie/build/Debug/stringtie` in our example project here). 
+
+In order to accomplish this, go to ** File -> Project Settings..." in the menu, the dialog that shows up should look like this:
+  
+![libs added](img/10_build_output.png)
+
+Click the **Advanced...** button there and in the next dialog choose **Custom** then in the drop down next to it select **Relative to Workspace**, 
+then in the `Products` field below enter just `build`, then for `Intermediates` enter `build/Intermediates.noindex` and if you have the 3rd entry
+there labeled `Index Datastore` (I see it for Xcode 10.1) enter `build/Index/DataStore` there.
+
+![libs added](img/11_build_adv.png)
+
+Now if you Build the project again, the built executable will be there in `./build/Debug/stringtie` (which can be symlinked into 
+the base project directory for quick access to it in the terminal).
+
+* make sure that the program is executed with the proper working directory: for debugging or running the program with input 
+found in the project directory, we likely want to force Xcode to launch the built executable using the project directory as the working directory.
+To do this, we have to edit the current running "Scheme" which can be done by selecting **Product -> Scheme -> Edit Scheme...** from the menu 
+(or pressing `Command+Shift+,` key combination), or clicking the name of the project at the very top of the current project window and selecting
+**Edit Scheme** from that small menu that comes up:
+
+![edit scheme](img/12_edscheme.png)
+
+In the dialog that shows up select the **Options** tab and check the **Working Directory [ ] Use custom working directory** option, 
+then enter the following in the edit box below that: `$(PROJECT_DIR)`
+
+![scheme wrk dir](img/13_scheme_wd.png)
 
 ### 2. Using Xcode for StringTie development and debugging
 
 Assuming we have now a working Xcode project which can build StringTie successfully, following the guidelines above, here there are a few tips about how to perform basic development tasks in Xcode (for first-time Xcode users).
 
 #### Starting a debug session
-Note that Xcode, as opposed to Eclipse, does not have a dedicated "start debug session" button. Instead, the same Play/Run button is being used in Xcode to run the program and to start a debugging session. That's why a **breakpoint** should be first set in order to make the program execution stop and actually enter "debug mode", or "step-by-step debugging". A breakpoint can be easily set by clicking on any of the line numbers shown on the left side ruler for the source code editing window.
+
+Note that Xcode, as opposed to Eclipse, does not have a dedicated "start debug session" button. 
+Instead, the same Play/Run button is being used in Xcode to run the program and to start a debugging session. 
+That's why a **breakpoint** should be first set in order to make the program execution stop and actually enter "debug mode", 
+or "step-by-step debugging". A breakpoint can be easily set by clicking on any of the line numbers shown on the 
+left side ruler in the source code editing window.
+
+#### Adding debug expressions
+
+Once a step-by-step debug session is initiated and the program is stopped, the lower-left region of the screen below the source editing area 
+is the "debugger window" which has a list/table showing a few local or context relevant variables. Right-clicking ( or Control+clicking) 
+that variable watch area brings up a context menu which has an **Add Expression..** option and allows the developer to set add expression
+or specific variables to evaluate in the current program execution context.
+
+![scheme wrk dir](img/15_debug_expr.png)
 
 #### Providing command line arguments
 
 Xcode has the concept of "Scheme" ( "Running Scheme" ?) which seems to control 
 the execution of the program, so we have to edit the current "Scheme" in order
-to specify arguments to the program execution.
+to specify arguments to the program execution. Edit the current running "Scheme" by selecting **Product -> Scheme -> Edit Scheme...** 
+from the menu, or pressing `Command+Shift+,` key combination), or clicking the name of the project at the very top of the 
+current project window and selecting **Edit Scheme** from that small menu that comes up:
+
+![edit scheme](img/12_edscheme.png)
+
+In the next dialog select the **Arguments** tab and then add a line (using the '+' button) to the section **Arguments Passed On Launch**.
+
+![arguments](img/14_scheme_args.png)
 
