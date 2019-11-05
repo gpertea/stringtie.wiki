@@ -126,9 +126,9 @@ there labeled `Index Datastore` (I see it for Xcode 10.1) enter `build/Index/Dat
 Now if you Build the project again, the ./build/Debug/ folder will be created and the executable will be generated as `./build/Debug/stringtie` 
 (which can be sym-linked into the base project directory for quick access to it in the terminal).
 
-#### Setting execution/run directory
-For debugging or running the program with input found in the project directory, we likely want to force Xcode to launch the built 
-executable in the project directory as the working/running directory. To do this, we have to edit the current running _"Scheme"_
+#### Setting running directory
+For debugging or running the program with input found in the base project directory (`~/Work/stringtie` in this example), it would be convenient 
+to force Xcode to launch the built executable in that project directory as the _working directory_. To do this we have to edit the current running _"Scheme"_
 which can be done by selecting **Product -> Scheme -> Edit Scheme...** from the menu (or pressing `Command+Shift+,` key combination), 
 or clicking the name of the project at the very top of the current project window and selecting **Edit Scheme** from that small menu that comes up:
 
