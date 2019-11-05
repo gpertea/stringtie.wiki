@@ -113,7 +113,7 @@ By default Xcode places the built executable in some obscure place (why?!) so we
  (next to the `Makefile` and the `stringtie.cpp` files). The best I could do is to have Xcode build the program into **./build/Debug/** path relative to the project directory 
  (so the full path to the built executable will be `~/Work/stringtie/build/Debug/stringtie` in our example project here). 
 
-In order to accomplish this, go to ** File -> Project Settings..." in the menu, the dialog that shows up should look like this:
+In order to get that output location choose **File -> Project Settings...** in the menu, the dialog that shows up should look like this:
   
 ![libs added](img/10_build_output.png)
 
