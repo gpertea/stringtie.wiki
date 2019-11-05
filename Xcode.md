@@ -11,7 +11,9 @@ Choose **File -> New -> Project...** and in the dialog that appears select the *
 ![new project 01](img/01_new_project.png)
 
 Then click the **Next** button. 
-In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose **C++** as the language to use: ![new project 02](img/02_new_project.png)
+In this example, in the dialog that follows simply enter "stringtie" as the Product Name and make sure you choose **C++** as the language to use: 
+
+![new project 02](img/02_new_project.png)
 
 Then you are prompted to choose a location (parent folder) for your Xcode project. In this dialog we can choose whatever folder we want - except for the parent directory of our existing 'stringtie' source folder, because Xcode is going to create its own project folder (with the same name as the Product name) where the stringtie.xcodeproj file/folder is going to be created etc.  So let's just choose the _Desktop_ folder as the (temporary) location for now -- and also make sure to uncheck the checkbox _"Create Git repository on my Mac"_ before clicking the "Create" button (unless you have good reasons to leave it checked). 
 
@@ -20,15 +22,16 @@ The big Xcode project window should open now, showing the directory structure of
 ![new project 03](img/03_new_project.png)
 
 In the confirmation dialog that appears choose the **Move to Trash** button. Now that project structure should be much more simple: 
+
 ![new project 04](img/04_new_project.png)
 
-Now close (quit) XCode completely and then go into the `stringtie` folder that was created on the Desktop (e.g. by double-clicking on the `stringtie` folder icon on the desktop) and copy/move the **stringtie.xcodeproj** entry (of kind Xcode Project) from that folder to the original base directory of our Makefile project. Let's assume that base stringtie source folder (or the git tree clone folder) is **~/Work/stringtie/**, so the newly created Xcode Project file `stringtie.xcodeproj` should end up in that folder, next to the `Makefile` there.
+Now close (quit) XCode completely and then use Finder to go into the `stringtie` folder that was created on the Desktop (e.g. by double-clicking on the `stringtie` folder icon on the desktop) and copy/move the **stringtie.xcodeproj** entry (of kind Xcode Project) from that folder to the original base directory of our Makefile project. Let's assume that base stringtie source folder (or the git tree clone folder) is **~/Work/stringtie/**, so the newly created Xcode Project file `stringtie.xcodeproj` should end up in that folder, next to the `Makefile` there.
 
 #### _Xcode project configuration_
 Now we can open the bare `stringtie` Xcode project in its new location and start adding source code to it and configure the build accordingly. So in Finder go to the new location of the `stringtie.xcodeproj` file (~/Work/stringtie) and 
 double click to open it in Xcode.
 
-* before adding source files/directories to the project it's good to make sure there are no object files, especially in the `gclib` sub-directory, and an easy way to do that is to run 'make clean' in the terminal in the project folder.
+* before adding source files/directories to the project it's good to make sure there are no object files, especially in the `gclib` sub-directory, and an easy way to do that is to run `make clean` in the terminal (in the project folder).
 
 * while still in the terminal let's also make sure that any libraries that are needed to be linked into the program are available; in our case we'll directly link `libbam.a` from the `samtools-0.1.18` folder so let's make sure it's there first. 
 In a terminal, go to the `samtools-0.1.18` sub-directory and type this command to (re)build libbam.a there:
@@ -36,13 +39,14 @@ In a terminal, go to the `samtools-0.1.18` sub-directory and type this command t
 make clean lib
 ```
 * add source files to the project: right-click (or control+click) to the project name (`'stringtie'`) in the left pane and select **Add Files to "stringtie"** from the menu.
+
 ![add files 05](img/05_add_files.png)
+
 In the larger dialog that shows up select all source files and directories as needed (using **Command+click**) which for this project are as follows: gclib (folder), rlink.cpp, rlink.h, stringtie.cpp, tablemaker.cpp, tablemaker.h, tmerge.cpp, tmerge.h 
 
 Make sure you select **Added folders: Create groups** option before clicking the **Add** button:
+
 ![add files 06](img/06_add_files.png)
-
-
 
 ### 2. Using Xcode for StringTie development and debugging
 
