@@ -19,7 +19,8 @@ The big Xcode project window should open now, showing the directory structure of
 
 ![new project 03](img/03_new_project.png)
 
-In the confirmation dialog that appears choose the **Move to Trash** button. Now that project structure should be much more simple: ![new project 04](img/04_new_project.png)
+In the confirmation dialog that appears choose the **Move to Trash** button. Now that project structure should be much more simple: 
+![new project 04](img/04_new_project.png)
 
 Now close (quit) XCode completely and then go into the `stringtie` folder that was created on the Desktop (e.g. by double-clicking on the `stringtie` folder icon on the desktop) and copy/move the **stringtie.xcodeproj** entry (of kind Xcode Project) from that folder to the original base directory of our Makefile project. Let's assume that base stringtie source folder (or the git tree clone folder) is **~/Work/stringtie/**, so the newly created Xcode Project file `stringtie.xcodeproj` should end up in that folder, next to the `Makefile` there.
 
