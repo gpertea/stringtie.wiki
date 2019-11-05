@@ -63,6 +63,7 @@ Then, similarly, click twice (slowly) on the empty space to the right of the **H
 
 ![libs added](img/09_headers.png)
 
+
 ### 2. Using Xcode for StringTie development and debugging
 
 Assuming we have now a working Xcode project which can build StringTie successfully, following the guidelines above, here there are a few tips about how to perform basic development tasks in Xcode (for first-time Xcode users).
@@ -71,4 +72,8 @@ Assuming we have now a working Xcode project which can build StringTie successfu
 Note that Xcode, as opposed to Eclipse, does not have a dedicated "start debug session" button. Instead, the same Play/Run button is being used in Xcode to run the program and to start a debugging session. That's why a **breakpoint** should be first set in order to make the program execution stop and actually enter "debug mode", or "step-by-step debugging". A breakpoint can be easily set by clicking on any of the line numbers shown on the left side ruler for the source code editing window.
 
 #### Providing command line arguments
+
+Xcode has the concept of "Scheme" ( "Running Scheme" ?) which seems to control 
+the execution of the program, so we have to edit the current "Scheme" in order
+to specify arguments to the program execution.
 
