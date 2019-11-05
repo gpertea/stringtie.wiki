@@ -123,8 +123,8 @@ there labeled `Index Datastore` (I see it for Xcode 10.1) enter `build/Index/Dat
 
 ![libs added](img/11_build_adv.png)
 
-Now if you Build the project again, the built executable will be there in `./build/Debug/stringtie` (which can be symlinked into 
-the base project directory for quick access to it in the terminal).
+Now if you Build the project again, the ./build/Debug/ folder will be created and the executable will be generated as `./build/Debug/stringtie` 
+(which can be sym-linked into the base project directory for quick access to it in the terminal).
 
 #### Setting execution/run directory
 For debugging or running the program with input found in the project directory, we likely want to force Xcode to launch the built 
@@ -151,7 +151,7 @@ That's why a **breakpoint** should be first set in order to make the program exe
 or "step-by-step debugging". A breakpoint can be easily set by clicking on any of the line numbers shown on the 
 left side ruler in the source code editing window.
 
-#### Providing command line arguments
+#### Setting command line arguments
 
 Xcode has the concept of "Scheme" ( "Running Scheme" ?) which seems to control the execution of the program within Xcode.
 In order to add arguments for the program execution in Xcode, edit the current running "Scheme" by selecting **Product -> Scheme -> Edit Scheme...** 
