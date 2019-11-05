@@ -43,19 +43,25 @@ make clean lib
 ![add files 05](img/05_add_files.png)
 
 In the larger dialog that shows up select all source files and directories as needed (using **Command+click**) which for this project are as follows: gclib (folder), rlink.cpp, rlink.h, stringtie.cpp, tablemaker.cpp, tablemaker.h, tmerge.cpp, tmerge.h 
+Note that we don't need to add the `samtools-0.1.18` source folder because we're going to use the pre-compiled library file (libbam.a) for that code, and we do not plan to do any further development to that samtools library code. (besides, that does not even compile properly with `clang` on MacOS)
 
 Make sure you select **Added folders: Create groups** option before clicking the **Add** button:
 
 ![add files 06](img/06_add_files.png)
 
-* adding external libraries to link into the program: with the `stringtie` project root selected in the left pane and the _General_ tab selected in the main pane, look for the section **Linked Frameworks and Libraries** and make sure it's expanded to show a region where, in the center it shows _Add frameworks & libraries here_. Switch to a Finder window and press `Command+Shift+g` (or _Go -> Go to Folder..._ from the Finder menu) and enter `/usr/lib/` and in there you should locate **libz.dylib** file and drag it to drop it into the _Add frameworks & libraries here_ region of the Xcode window:
+* adding external libraries to link into the program: with the `stringtie` project root selected in the left pane and the _General_ tab selected in the main pane, look for the section **Linked Frameworks and Libraries** and make sure it's expanded to show a region where, in the center it shows _Add frameworks & libraries here_. (You can collapse the other sections to focus on that section only). Switch to a Finder window and press `Command+Shift+g` (or _Go -> Go to Folder..._ from the Finder menu) and enter `/usr/lib/` and in there you should locate **libz.dylib** file and drag it to drop it into the _Add frameworks & libraries here_ region of the Xcode window:
 
 ![add libs](img/07_add_libs.png)
 
-Then in Finder navigate to the ~/Work/stringtie/samtools-0.1.18 folder and similarly drag & drop **libbam.a** into the same region. After these operations the **Linked Frameworks and Libraries** section should look like this
+Then in Finder navigate to the `~/Work/stringtie/samtools-0.1.18` folder and similarly drag & drop **libbam.a** into the same region (the library file should be there since you built it with `make lib` in the terminal as indicated above).
+After these operations the **Linked Frameworks and Libraries** section should look like this:
 
 ![libs added](img/08_add_libs.png)
 
+* adding header search paths: select the _'Build Settings'_ tab in the main pane, then select the 'All' tab on the row below (see screenshot below), then look for the **Search Paths** section. The **Library Search Paths** entry there should already contain the full path to the `samtools-0.1.18` directory, that was automatically added when we added the library `libbam.a` in the previous step. You can click twice (slowly) on that path in order to edit it and turn it into a _relative path_ to the project base directory, so it should only have: `samtools-0.1.18`. 
+Then, similarly, click twice (slowly) on the empty space to the right of the **Header Search Paths** entry to enter editing mode for that and type the same relative path in there as well: `samtools-0.1.18`
+
+![libs added](img/09_headers.png)
 
 
 
