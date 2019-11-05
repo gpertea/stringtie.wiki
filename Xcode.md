@@ -167,8 +167,8 @@ In the next dialog select the **Arguments** tab and then add a line (using the '
 
 #### Adding debug expressions
 
-Once a step-by-step debug session is initiated and the program is stopped, the lower-left region below the source editing area 
-is the "debugger window" which shows a list/table with some local or context relevant variables to inspect. Right-clicking ( or Control+clicking) 
+Once a step-by-step debug session is initiated and (the program stopped execution at a break point), the lower-left region below the source 
+editing area is the "debugger window" which shows a list/table with some local or context relevant variables to inspect (watch). **Right-click**ing ( or Control+clicking) 
 that variable watch area brings up a context menu which has an **Add Expression..** option and allows the developer to set add expression
 or specific variables to evaluate in the current program execution context.
 
