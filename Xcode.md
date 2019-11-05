@@ -48,6 +48,18 @@ Make sure you select **Added folders: Create groups** option before clicking the
 
 ![add files 06](img/06_add_files.png)
 
+* adding external libraries to link into the program: with the `stringtie` project root selected in the left pane and the _General_ tab selected in the main pane, look for the section **Linked Frameworks and Libraries** and make sure it's expanded to show a region where, in the center it shows _Add frameworks & libraries here_. Switch to a Finder window and press `Command+Shift+g` (or _Go -> Go to Folder..._ from the Finder menu) and enter `/usr/lib/` and in there you should locate **libz.dylib** file and drag it to drop it into the _Add frameworks & libraries here_ region of the Xcode window:
+
+![add libs](img/07_add_libs.png)
+
+Then in Finder navigate to the ~/Work/stringtie/samtools-0.1.18 folder and similarly drag & drop **libbam.a** into the same region. After these operations the **Linked Frameworks and Libraries** section should look like this
+
+![libs added](img/08_add_libs.png)
+
+
+
+
+
 ### 2. Using Xcode for StringTie development and debugging
 
 Assuming we have now a working Xcode project which can build StringTie successfully, following the guidelines above, here there are a few tips about how to perform basic development tasks in Xcode (for first-time Xcode users).
