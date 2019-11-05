@@ -108,27 +108,17 @@ Assuming we have now a working Xcode project which can build StringTie successfu
 
 #### Starting a debug session
 
-Note that Xcode, as opposed to Eclipse, does not have a dedicated "start debug session" button. 
+Note that Xcode, as opposed to Eclipse, does not have a dedicated "start debugging" button. 
 Instead, the same Play/Run button is being used in Xcode to run the program and to start a debugging session. 
 That's why a **breakpoint** should be first set in order to make the program execution stop and actually enter "debug mode", 
 or "step-by-step debugging". A breakpoint can be easily set by clicking on any of the line numbers shown on the 
 left side ruler in the source code editing window.
 
-#### Adding debug expressions
-
-Once a step-by-step debug session is initiated and the program is stopped, the lower-left region of the screen below the source editing area 
-is the "debugger window" which has a list/table showing a few local or context relevant variables. Right-clicking ( or Control+clicking) 
-that variable watch area brings up a context menu which has an **Add Expression..** option and allows the developer to set add expression
-or specific variables to evaluate in the current program execution context.
-
-![scheme wrk dir](img/15_debug_expr.png)
-
 #### Providing command line arguments
 
-Xcode has the concept of "Scheme" ( "Running Scheme" ?) which seems to control 
-the execution of the program, so we have to edit the current "Scheme" in order
-to specify arguments to the program execution. Edit the current running "Scheme" by selecting **Product -> Scheme -> Edit Scheme...** 
-from the menu, or pressing `Command+Shift+,` key combination), or clicking the name of the project at the very top of the 
+Xcode has the concept of "Scheme" ( "Running Scheme" ?) which seems to control the execution of the program within Xcode.
+In order to add arguments for the program execution in Xcode, edit the current running "Scheme" by selecting **Product -> Scheme -> Edit Scheme...** 
+from the menu, or pressing the `Command + Shift + ,` key combination), or clicking the name of the project at the very top (in the title bar) of the 
 current project window and selecting **Edit Scheme** from that small menu that comes up:
 
 ![edit scheme](img/12_edscheme.png)
@@ -136,4 +126,15 @@ current project window and selecting **Edit Scheme** from that small menu that c
 In the next dialog select the **Arguments** tab and then add a line (using the '+' button) to the section **Arguments Passed On Launch**.
 
 ![arguments](img/14_scheme_args.png)
+
+
+#### Adding debug expressions
+
+Once a step-by-step debug session is initiated and the program is stopped, the lower-left region below the source editing area 
+is the "debugger window" which shows a list/table with some local or context relevant variables to inspect. Right-clicking ( or Control+clicking) 
+that variable watch area brings up a context menu which has an **Add Expression..** option and allows the developer to set add expression
+or specific variables to evaluate in the current program execution context.
+
+![scheme wrk dir](img/15_debug_expr.png)
+
 
