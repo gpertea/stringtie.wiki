@@ -58,8 +58,9 @@ After these operations the **Linked Frameworks and Libraries** section should lo
 
 ![libs added](img/08_add_libs.png)
 
-* adding header search paths: select the _'Build Settings'_ tab in the main pane, then select the 'All' tab on the row below (see screenshot below), then look for the **Search Paths** section. The **Library Search Paths** entry there should already contain the full path to the `samtools-0.1.18` directory, that was automatically added when we added the library `libbam.a` in the previous step. You can click twice (slowly) on that path in order to edit it and turn it into a _relative path_ to the project base directory, so it should only have: `samtools-0.1.18`. 
-Then, similarly, click twice (slowly) on the empty space to the right of the **Header Search Paths** entry to enter editing mode for that and type the same relative path in there as well: `samtools-0.1.18`
+* adding header search paths: select the _'Build Settings'_ tab in the main pane, then select the 'All' tab on the row below (see screenshot below), then look for the **Search Paths** section. The **Library Search Paths** entry there should already contain the full path to the `samtools-0.1.18` directory, that was automatically added when we added the library `libbam.a` in the previous step. You can click twice (slowly) on that path in order to edit it and turn it into a _relative path_ to the project base directory, so it can only have this text there: `samtools-0.1.18`. 
+
+However it is mandatory to fill in the **Header Search Paths** entry there. For that you can click twice (slowly) on the empty space to the right of that entry label in order to enter editing mode for that item and type in the same relative path there : `samtools-0.1.18`
 
 ![libs added](img/09_headers.png)
 
