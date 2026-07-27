@@ -102,9 +102,7 @@ cd stringtie
 make release
 ```         
 
-For evaluating and further processing the GTF output of StringTie, the utility
-[gffcompare](GFFcompare) can be downloaded from the 
-[GFF utilities](GFF) page.
+For evaluating and further processing the [GTF](https://github.com/gpertea/gclib/wiki/GFF-and-GTF-formats) output of StringTie, utilities like [gffcompare](https://github.com/gpertea/gffcompare) or [gffread](https://github.com/gpertea/gfffread) can be used.
 
 ## Licensing and Contact Information
 
